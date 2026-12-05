@@ -13,4 +13,24 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+// 双钟灯单：值班钟读数按整分钟记录，换电池归零；主持钟连续走时。
+export type ClockKind = 'reset' | 'on' | 'off' | 'sync' | 'observe'
+export type LampColor = 'red' | 'white'
+export type ClockEntry = {
+  id: string
+  kind: ClockKind
+  /** 值班钟整分钟读数 */
+  minute: number
+  /** 两钟对时时的主持钟整分钟读数 */
+  hostMinute?: number
+  /** 灯名，用于跨归零的开关配对 */
+  lamp?: string
+  color?: LampColor
+  lux?: number
+  /** 开看目标名称 */
+  target?: string
+  note?: string
+}
+export type ClockSheet = { entries: ClockEntry[] }
+export type State = { items: Item[]; clock: ClockSheet; runs: Snapshot[]; handoffs: Handoff[]; role: Role }

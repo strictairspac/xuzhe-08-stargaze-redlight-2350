@@ -1,12 +1,23 @@
 import { fields, seedRecords } from '../domain/records'
 import { controls } from '../domain/controls'
+import { draftToEntry, seedClockEntries, validateClockDraft, type ClockDraftInput } from '../domain/clock'
 import { readState, writeState } from './storage'
 import { createSnapshot } from './snapshots'
 import { validateFields } from './validation'
-import type { Item, Parameters, Role, State } from './types'
+import type { ClockEntry, Item, Parameters, Role, State } from './types'
+
+function initialState(): State {
+  return { items: structuredClone(seedRecords), clock: { entries: seedClockEntries() }, runs: [], handoffs: [], role: 'operator' }
+}
 
 export function createWorkspace() {
-  let current: State = readState() ?? { items: structuredClone(seedRecords), runs: [], handoffs: [], role: 'operator' }
+  const loaded = readState()
+  const needsClockMigration = !!loaded && (!loaded.clock || !Array.isArray(loaded.clock.entries))
+  let current: State = loaded
+    ? { ...loaded, clock: loaded.clock && Array.isArray(loaded.clock.entries) ? loaded.clock : { entries: seedClockEntries() } }
+    : initialState()
+  // 旧版存储缺少双钟灯单时，启动即把补齐后的规范状态写回，保证关页恢复读到完整灯单。
+  if (needsClockMigration) writeState(current)
   const observers = new Set<() => void>()
 
   function commit(next: State) {
@@ -37,6 +48,21 @@ export function createWorkspace() {
     remove(id: string) {
       if (current.role !== 'operator') return '当前身份仅可查看原始记录。'
       return commit({ ...current, items: current.items.filter(item => item.id !== id) })
+    },
+    addClockEntry(draft: ClockDraftInput) {
+      if (current.role !== 'operator') return '当前身份仅可登记灯单。'
+      const error = validateClockDraft(draft)
+      if (error) return error
+      const entry: ClockEntry = { ...draftToEntry(draft), id: crypto.randomUUID() }
+      return commit({ ...current, clock: { entries: [...current.clock.entries, entry] } })
+    },
+    removeClockEntry(id: string) {
+      if (current.role !== 'operator') return '当前身份仅可查看灯单。'
+      return commit({ ...current, clock: { entries: current.clock.entries.filter(entry => entry.id !== id) } })
+    },
+    resetClockSheet() {
+      if (current.role !== 'operator') return '当前身份仅可操作灯单。'
+      return commit({ ...current, clock: { entries: seedClockEntries() } })
     },
     run(parameters: Parameters, scenario: string, selected: string[]) {
       if (current.role === 'reader') return '访客仅可查看已有结论。'

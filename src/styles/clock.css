@@ -1,0 +1,84 @@
+.records-stack { display: grid; gap: 22px; }
+.clock-sheet { display: grid; gap: 18px; }
+.clock-head { display: flex; justify-content: space-between; gap: 22px; align-items: start; flex-wrap: wrap; }
+.clock-head h2 { margin-bottom: 8px; }
+.clock-head p { max-width: 78ch; margin-bottom: 0; font-size: 14px; }
+.clock-head-tools { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+.clock-template { min-width: 210px; }
+.clock-template select { min-height: 40px; }
+.danger-button { border-color: var(--warn) !important; color: var(--warn) !important; }
+
+.clock-summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; border: 1px solid var(--line); border-left-width: 4px; padding: 14px 16px; background: var(--bg); }
+.clock-summary p { margin: 0; font-size: 13.5px; }
+.clock-summary.is-pending { border-left-color: var(--warn); background: color-mix(in oklch, var(--warn) .08, var(--panel)); }
+.clock-summary.is-good { border-left-color: var(--good); background: color-mix(in oklch, var(--good) .07, var(--panel)); }
+.clock-summary.is-error { border-left-color: var(--warn); }
+.clock-stats { display: flex; gap: 18px; margin: 0; grid-column: 2 / -1; }
+.clock-stats div { display: grid; gap: 1px; min-width: 52px; }
+.clock-stats dt { font-size: 12px; color: var(--muted); }
+.clock-stats dd { margin: 0; font: 600 20px var(--code); color: var(--accent); }
+
+.clock-top-grid { display: grid; grid-template-columns: minmax(300px, .85fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+.clock-form { border: 1px solid var(--line); background: var(--bg); padding: 16px; }
+.clock-form h3, .clock-side h3, .clock-bottom-grid h3, .clock-table-title { font-size: 16px; margin-bottom: 12px; }
+.clock-form h3 small, .clock-side h3 small, .clock-bottom-grid h3 small, .clock-table-title small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.clock-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.clock-form-grid .form-wide { grid-column: 1 / -1; }
+.clock-form .field span { font-size: 13px; }
+.clock-form input, .clock-form select { min-height: 39px; }
+
+.clock-segments { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.clock-segment { border: 1px solid var(--line); border-left: 4px solid var(--line); background: var(--bg); padding: 12px 14px; display: grid; gap: 5px; }
+.clock-segment.is-fixed { border-left-color: var(--good); }
+.clock-segment.is-unknown { border-left-color: var(--warn); }
+.clock-segment.has-conflict { border-left-color: var(--warn); border-style: dashed; }
+.clock-segment header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.clock-segment header strong { font-size: 15px; }
+.clock-segment p { margin: 0; font-size: 12.5px; }
+.clock-sync-line { font-family: var(--code); font-size: 12px !important; overflow-wrap: anywhere; }
+.clock-range { color: var(--warn); font-weight: 600; }
+
+.clock-table-title { margin: 0; }
+.clock-table-scroll { max-height: 460px; }
+.clock-table-scroll table { font-size: 13px; }
+.mono { font-family: var(--code); font-variant-numeric: tabular-nums; }
+.kind-tag { display: inline-block; padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; background: var(--panel-strong); color: var(--fg); white-space: nowrap; }
+.kind-tag.kind-reset { background: color-mix(in oklch, var(--warn) .18, var(--panel)); color: var(--warn); }
+.kind-tag.kind-sync { background: color-mix(in oklch, var(--good) .16, var(--panel)); color: var(--good); }
+.kind-tag.kind-on { background: color-mix(in oklch, var(--accent) .16, var(--panel)); color: var(--accent); }
+.kind-tag.kind-off, .kind-tag.kind-observe { color: var(--muted); }
+.clock-color-note { color: var(--muted); font-size: 12px; }
+
+.clock-bottom-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; align-items: start; }
+.clock-pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.clock-pairs li { display: grid; grid-template-columns: minmax(120px, .8fr) minmax(0, 1.4fr) auto; gap: 10px; align-items: center; border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; }
+.clock-pairs li.cross-reset { border-color: color-mix(in oklch, var(--warn) .55, var(--line)); background: color-mix(in oklch, var(--warn) .06, var(--bg)); }
+.pair-main { display: grid; gap: 2px; min-width: 0; }
+.pair-main strong { font-size: 14px; }
+.pair-main small, .pair-times small { color: var(--muted); font-size: 12px; }
+.pair-times { display: grid; gap: 2px; font-size: 13px; min-width: 0; }
+.pair-times span { overflow-wrap: anywhere; }
+
+.clock-conclusions .clock-findings li { align-items: flex-start; }
+.clock-conflict-box { border: 1px dashed var(--warn); background: color-mix(in oklch, var(--warn) .08, var(--panel)); padding: 12px 14px; display: grid; gap: 6px; }
+.clock-conflict-box p { margin: 0; font-size: 13px; color: var(--warn); }
+.clock-findings li[data-status=pending] { border-top-color: color-mix(in oklch, var(--warn) .6, var(--line)); }
+.clock-findings li[data-status=pending] .pill.warn { border: 1px dashed currentColor; background: transparent; }
+.clock-findings li[data-status=pending] .pill::before { animation: clock-pulse 1.4s ease-in-out infinite; }
+@keyframes clock-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+
+@media (max-width: 1080px) {
+  .clock-top-grid, .clock-bottom-grid { grid-template-columns: minmax(0, 1fr); }
+  .clock-summary { grid-template-columns: auto minmax(0, 1fr); }
+  .clock-stats { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .clock-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .clock-pairs li { grid-template-columns: minmax(0, 1fr); }
+  .clock-head-tools { width: 100%; }
+  .clock-template { flex: 1; min-width: 0; }
+  .clock-summary { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clock-findings li[data-status=pending] .pill::before { animation: none; }
+}
